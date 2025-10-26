@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log de Corridas</title>
+  <style>
+    :root {
+      --cor-primaria: #6366f1;
+      --cor-secundaria: #a5b4fc;
+      --cor-fundo: #f8fafc;
+      --cor-texto: #1e293b;
+      --cor-suave: #f1f5f9;
+      --borda: 8px;
+      --transicao: 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: var(--cor-fundo);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--cor-texto);
+    }
+
+    .container {
+      background: white;
+      border-radius: var(--borda);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      max-width: 1100px;
+      width: 100%;
+      padding: 40px 50px;
+    }
+
+    .cabecalho {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .cabecalho h1 {
+      font-size: 2.2rem;
+      color: var(--cor-primaria);
+      margin-bottom: 5px;
+    }
+
+    .cabecalho p {
+      color: #64748b;
+      font-size: 1rem;
+    }
+
+    .conteudo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .secao h2 {
+      font-size: 1.3rem;
+      color: var(--cor-primaria);
+      border-bottom: 2px solid var(--cor-secundaria);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .parametros {
+      background: var(--cor-suave);
+      padding: 15px 20px;
+      border-radius: var(--borda);
+      margin-bottom: 25px;
+    }
+
+    .parametro-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .parametro-item .valor {
+      font-weight: 600;
+      color: var(--cor-primaria);
+    }
+
+    form label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    form input,
+    form select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--borda);
+      background: #fff;
+      transition: border var(--transicao), box-shadow var(--transicao);
+    }
+
+    form input:focus,
+    form select:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .grupo-entrada {
+      margin-bottom: 15px;
+    }
+
+    .grupo-botoes {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 15px;
+      border-radius: var(--borda);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--transicao), box-shadow var(--transicao);
+    }
+
+    .btn-adicionar {
+      background: var(--cor-primaria);
+      color: white;
+    }
+
+    .btn-adicionar:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.25);
+    }
+
+    .btn-limpar {
+      background: var(--cor-suave);
+      color: #475569;
+    }
+
+    .btn-limpar:hover {
+      background: #e2e8f0;
+    }
+
+    .resumo {
+      background: var(--cor-suave);
+      padding: 20px;
+      border-radius: var(--borda);
+      margin-bottom: 25px;
+    }
+
+    .linha-resumo {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .linha-resumo .valor {
+      font-weight: 700;
+      color: var(--cor-primaria);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--borda);
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 15px;
+    }
+
+    th {
+      background: var(--cor-primaria);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tr:hover {
+      background: #eef2ff;
+    }
+
+    .btn-remover {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .btn-remover:hover {
+      background: #dc2626;
+    }
+
+    .rodape {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 40px;
+      padding-top: 15px;
+      line-height: 1.6;
+    }
+
+    .sem-dados td {
+      text-align: center;
+      padding: 25px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    @media (max-width: 800px) {
+      .conteudo {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="cabecalho">
+      <h1>Log de Corridas</h1>
+      <p>Cálculo de preços de forma simples e eficiente</p>
+    </div>
+
+    <div class="conteudo">
+      <div class="secao">
+        <h2>Entrada de Dados</h2>
+
+        <div class="parametros">
+          <div class="parametro-item"><label>Preço Base:</label><span class="valor">R$ 5,00</span></div>
+          <div class="parametro-item"><label>Preço por KM:</label><span class="valor">R$ 2,50</span></div>
+          <div class="parametro-item"><label>Preço por Minuto:</label><span class="valor">R$ 0,50</span></div>
+          <div class="parametro-item"><label>Taxa de Serviço:</label><span class="valor">15%</span></div>
+        </div>
+
+        <form id="formularioCorrida">
+          <div class="grupo-entrada">
+            <label for="data">Data da Corrida</label>
+            <input type="date" id="data" required>
+          </div>
+
+          <div class="grupo-entrada">
+            <label for="horario">Horário da Corrida</label>
+            <input type="time" id="horario" required>
+          </div>
+
+          <div class="grupo-entrada">
+            <label for="regiao">Região</label>
+            <select id="regiao" required>
+              <option value="">Selecione uma região</option>
+              <option value="centro">Centro (1.0x)</option>
+              <option value="periferia">Periferia (1.2x)</option>
+              <option value="aeroporto">Aeroporto (1.5x)</option>
+              <option value="noturno">Noturno (1.8x)</option>
+            </select>
+          </div>
+
+          <div class="grupo-entrada">
+            <label for="quilometragem">Quilometragem (km)</label>
+            <input type="number" id="quilometragem" step="0.1" min="0" required>
+          </div>
+
+          <div class="grupo-entrada">
+            <label for="duracao">Duração (minutos)</label>
+            <input type="number" id="duracao" step="1" min="0" required>
+          </div>
+
+          <div class="grupo-botoes">
+            <button type="submit" class="btn-adicionar">Adicionar Corrida</button>
+            <button type="reset" class="btn-limpar">Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="secao">
+        <h2>Resumo e Histórico</h2>
+
+        <div class="resumo">
+          <div class="linha-resumo"><label>Total de Corridas:</label><span class="valor" id="totalCorridas">0</span></div>
+          <div class="linha-resumo"><label>Quilometragem Total:</label><span class="valor" id="quilometragemTotal">0 km</span></div>
+          <div class="linha-resumo"><label>Duração Total:</label><span class="valor" id="duracaoTotal">0 min</span></div>
+          <div class="linha-resumo"><label>Receita Total:</label><span class="valor" id="receitaTotal">R$ 0,00</span></div>
+        </div>
+
+        <table id="tabelaCorridas">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Hora</th>
+              <th>Região</th>
+              <th>KM</th>
+              <th>Min</th>
+              <th>Total</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela">
+            <tr class="sem-dados">
+              <td colspan="7">Nenhuma corrida registrada ainda</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rodape">
+      <p><strong>Paulo Ricken</strong> e <strong>Josué Maas</strong></p>
+      <p>Sistema de Log de Corridas - Programação Funcional | Unidavi - 2025</p>
+    </div>
+  </div>
+
+  <script src=""></script>
+  <script src="js/logica.js"></script>
+
+  <script>
+  console.log("Script index.html carregado");
+</script>
+<script src="js/logica.js"></script>
+
+</body>
+</html>
